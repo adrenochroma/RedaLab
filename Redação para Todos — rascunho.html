@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redação para Todos — rascunho</title>
+<style>
+:root{--bg:#f4f7fc;--sf:#fff;--ink:#14213d;--mu:#5b6b86;--ln:#dbe3f1;--bl:#2447d6;--bl2:#e6ecff;--rd:#d43a3a;--gr:#1f8a5b;--rule:#d3dcf0;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1220;--sf:#171d30;--ink:#e8edf8;--mu:#9aa8c4;--ln:#2a3350;--bl:#8aa2ff;--bl2:#222c52;--rd:#ff7f7f;--gr:#4cc38a;--rule:#2a3350;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1220;--sf:#171d30;--ink:#e8edf8;--mu:#9aa8c4;--ln:#2a3350;--bl:#8aa2ff;--bl2:#222c52;--rd:#ff7f7f;--gr:#4cc38a;--rule:#2a3350;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sf)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5rem}
+h1{font-size:1.7rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
+p{margin:.3rem 0 .8rem}a{color:var(--bl)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--sf);border-bottom:1px solid var(--ln)}
+.bar{max-width:880px;margin:auto;padding:.6rem 1rem;display:flex;align-items:center;gap:.8rem;justify-content:space-between}
+.brand{font:700 1.1rem Georgia,serif;display:flex;align-items:center;gap:.5rem}
+.brand i{width:14px;height:20px;border-left:3px solid var(--rd);border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);display:inline-block}
+nav{max-width:880px;margin:auto;display:flex;gap:.25rem;overflow-x:auto;padding:0 .75rem .5rem}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mu);padding:.4rem .75rem;border-radius:8px;font-size:.95rem}
+nav a[aria-current]{background:var(--bl2);color:var(--bl);font-weight:600}
+main{max-width:880px;margin:auto;padding:1rem}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:1rem;margin-bottom:1rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.folha{background:repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px);background-color:var(--sf);border:1px solid var(--ln);border-left:3px solid var(--rd);border-radius:6px;padding:0 1rem;line-height:28px}
+.folha h2{line-height:28px;margin:0;padding-top:0}
+.folha p{margin:0}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--bl);background:var(--bl);color:#fff;border-radius:8px;padding:.55rem 1rem;text-decoration:none;display:inline-block}
+:root[data-theme="dark"] button,:root[data-theme="dark"] .btn{color:#0e1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button,:root:not([data-theme="light"]) .btn{color:#0e1220}}
+button.sec,.btn.sec{background:transparent;color:var(--bl)}
+button.sm{padding:.25rem .6rem;font-size:.85rem}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+label{display:block;font-weight:600;margin:.7rem 0 .2rem;font-size:.92rem}
+input,select,textarea{width:100%;font:inherit;padding:.5rem .6rem;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto;margin-right:.4rem}
+.ck{display:flex;align-items:center;font-weight:400;margin:.3rem 0}
+textarea.ed{min-height:calc(28px*12);line-height:28px;padding:0 1rem;background:repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px) local;background-color:var(--sf);border-left:3px solid var(--rd)}
+.muted{color:var(--mu);font-size:.9rem}
+.tag{display:inline-block;background:var(--bl2);color:var(--bl);border-radius:20px;padding:.05rem .6rem;font-size:.8rem}
+.tag.ok{background:transparent;border:1px solid var(--gr);color:var(--gr)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bars div{display:grid;grid-template-columns:2.2rem 1fr 2.6rem;gap:.5rem;align-items:center;font-size:.85rem;margin:.25rem 0}
+.bars span.b{height:10px;border-radius:5px;background:var(--bl);display:block}
+.bars span.t{height:10px;border-radius:5px;background:var(--ln)}
+.tot{font:700 2rem Georgia,serif;color:var(--bl)}
+.warn{border-left:3px solid var(--rd);padding:.3rem .8rem;background:var(--bl2);border-radius:0 8px 8px 0;font-size:.9rem}
+.chips button{margin:0 .3rem .3rem 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;display:none;z-index:20}
+@media (prefers-reduced-motion:no-preference){main{animation:in .2s}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+/* ========= CAMADA DE DADOS (trocar por Supabase/Firebase) =========
+   Cada função de `api` vira uma chamada ao backend. A tela não conhece o banco. */
+const api={
+  usuario:{nome:"Aluna Exemplo",escola:"E.E. Exemplo",serie:"3º ano",cidade:"Arapiraca",uf:"AL",ano:"2027"},
+  tema:{titulo:"Desafios para valorizar o trabalho informal no Brasil",motivadores:"Textos motivadores aparecem aqui (cadastrados pelo administrador).",semana:"Semana de 30/11"},
+  historico:[
+    {id:1,tema:"Mobilidade urbana nas cidades brasileiras",data:"12/10",c:[120,120,120,120,80],prof:"Prof. Marina",msg:"Boa estrutura. Detalhe o agente e o meio de execução da proposta."},
+    {id:2,tema:"Acesso à saúde mental entre jovens",data:"19/10",c:[120,160,120,120,120],prof:"Prof. Marina",msg:"Repertório bem usado. Varie os conectivos entre parágrafos."},
+    {id:3,tema:"Desinformação e saúde pública",data:"26/10",c:[160,160,120,160,120],prof:"Prof. Davi",msg:"Evolução clara. Falta desenvolver a segunda ideia do parágrafo 3."}],
+  fila:[
+    {id:11,aluno:"Aluno A",escola:"E.E. Exemplo",dias:2,linhas:24,texto:"A informalidade no mercado de trabalho brasileiro revela uma contradição histórica...\n\n(texto da redação aparece aqui; em fotos, a imagem é exibida ao lado do formulário)"},
+    {id:12,aluno:"Aluna B",escola:"Colégio Parceiro",dias:5,linhas:19,texto:"Texto de exemplo da segunda redação."},
+    {id:13,aluno:"Aluno C",escola:"E.E. Exemplo",dias:6,linhas:27,texto:"Texto de exemplo da terceira redação."}],
+  posts:[
+    {t:"Como montar a proposta de intervenção",by:"Prof. Marina",cat:"Competência 5",b:"Responda em ordem: quem faz, o que faz, como, para quê e que detalhe acrescenta. Se faltar uma resposta, a proposta está incompleta.",ok:true},
+    {t:"Repertório que realmente ajuda",by:"Prof. Davi",cat:"Repertório",b:"Citar um autor não basta: mostre como a ideia dele explica o problema do tema.",ok:true},
+    {t:"Conectivos entre parágrafos",by:"Prof. Marina",cat:"Competência 4",b:"Abra cada parágrafo ligando-o ao anterior. Varie: além disso, por outro lado, diante disso.",ok:true}],
+  turmas:[
+    {id:1,nome:"Turma Sertão 2027",prof:"Prof. Marina",aulas:[{t:"Revisão da Competência 5",d:"2026-12-04T19:00",link:"https://meet.google.com/abc-defg-hij"}]},
+    {id:2,nome:"Plantão de dúvidas",prof:"Prof. Davi",aulas:[]}],
+  convites:[{email:"marina@escola.exemplo",papel:"corretor",ativo:true},{email:"davi@escola.exemplo",papel:"corretor",ativo:true}]
+};
+const PTS=[0,40,80,120,160,200];
+const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=(s,r=document)=>r.querySelector(s);
+const S={role:null};
+const NAV={aluno:[["inicio","Início"],["redacoes","Redações"],["enviar","Enviar"],["area","Minha área"],["turmas","Turmas"]],
+ corretor:[["fila","Fila"],["postar","Postar"],["turmas","Turmas"]],admin:[["admin","Convites"],["fila","Temas e moderação"]]};
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display="none",2600)}
+const soma=c=>c.reduce((a,b)=>a+b,0);
+
+/* ========= TELAS ========= */
+const V={
+login:()=>`<div class="folha" style="padding-bottom:1px"><h1>Redação para Todos</h1><p>Correção gratuita de redações do ENEM, com professores selecionados.</p></div><br>
+<div class="card"><h2>Entrar</h2><button data-act="login" data-r="aluno">Entrar com Google</button>
+<p class="muted">Rascunho: o login real virá do Google. O perfil (aluno, corretor, administrador) será definido pelo convite, nunca escolhido na tela.</p>
+<h3>Ver o rascunho como</h3><div class="row" style="justify-content:flex-start">
+<button class="sec" data-act="login" data-r="aluno">Aluno</button><button class="sec" data-act="login" data-r="corretor">Corretor</button><button class="sec" data-act="login" data-r="admin">Administrador</button></div></div>`,
+perfil:()=>{const u=api.usuario;return `<h1>Complete seu perfil</h1><div class="card"><form id="fp">
+<label for="n">Nome</label><input id="n" value="${h(u.nome)}" required>
+<label for="e">Escola</label><input id="e" value="${h(u.escola)}" required>
+<label for="s">Série atual</label><select id="s"><option>1º ano</option><option>2º ano</option><option selected>3º ano</option><option>Já concluí</option></select>
+<label for="c">Cidade</label><input id="c" value="${h(u.cidade)}"><label for="u">UF</label><input id="u" value="${h(u.uf)}" maxlength="2">
+<label for="a">Ano de prova pretendido</label><input id="a" value="${h(u.ano)}">
+<label class="ck"><input type="checkbox" required>Li a política de privacidade. Se tenho menos de 18 anos, meu responsável autorizou.</label>
+<p class="muted">Coletamos só o necessário. Sua redação só é vista por você e pelo corretor designado.</p><button>Salvar e continuar</button></form></div>`},
+inicio:()=>`<div class="folha" style="padding-bottom:1px"><h2>Olá, ${h(api.usuario.nome.split(" ")[0])}</h2><p>Tema desta semana: <b>${h(api.tema.titulo)}</b></p><p><a class="btn" href="#enviar">Escrever redação</a></p></div><br>
+<h2>Dicas dos corretores</h2><div class="grid">${api.posts.filter(p=>p.ok).map(p=>`<article class="card"><span class="tag">${h(p.cat)}</span><h3 style="margin-top:.5rem">${h(p.t)}</h3><p>${h(p.b)}</p><p class="muted">${h(p.by)}</p></article>`).join("")}</div>`,
+redacoes:()=>`<h1>Redações</h1><div class="card"><span class="tag">Tema da semana</span><h2 style="margin-top:.5rem">${h(api.tema.titulo)}</h2><p>${h(api.tema.motivadores)}</p><a class="btn" href="#enviar">Escrever sobre este tema</a></div>
+<h2>Exemplos nota 1000 comentados</h2><div class="grid"><div class="card"><h3>Exemplo 1 (em breve)</h3><p class="muted">Texto com comentário por competência explicando por que pontuou. Só entra com autorização do autor.</p></div><div class="card"><h3>Propostas nota 200 (em breve)</h3><p class="muted">Cinco propostas comentadas, mostrando agente, ação, meio, efeito e detalhamento.</p></div></div>
+<h2>Temas anteriores</h2><div class="card"><p>Mobilidade urbana nas cidades brasileiras<br>Acesso à saúde mental entre jovens<br>Desinformação e saúde pública</p></div>`,
+enviar:()=>`<h1>Enviar redação</h1><div class="card"><p><b>${h(api.tema.titulo)}</b></p>
+<label for="tx">Escreva o texto (máximo de 30 linhas)</label><textarea id="tx" class="ed" placeholder="Comece aqui..."></textarea>
+<p class="muted" id="ln">0 de 30 linhas (estimativa)</p>
+<label for="ft">Ou envie uma foto da folha manuscrita</label><input id="ft" type="file" accept="image/*" capture="environment">
+<p class="muted">A foto será reduzida no seu aparelho antes de enviar, para gastar menos dados.</p>
+<div id="av" class="warn" hidden></div><br><button data-act="enviar">Enviar para correção</button></div>`,
+area:()=>{const H=api.historico,L=H[H.length-1],tot=H.map(r=>soma(r.c)),n=["I","II","III","IV","V"];
+const pts=tot.map((v,i)=>`${20+i*(260/Math.max(H.length-1,1))},${110-v/1000*100}`).join(" ");
+return `<h1>Minha área</h1><div class="grid"><div class="card"><h3>Evolução da nota</h3><svg viewBox="0 0 300 120" width="100%" role="img" aria-label="Notas: ${tot.join(", ")}"><line x1="20" y1="110" x2="280" y2="110" stroke="var(--ln)"/><polyline points="${pts}" fill="none" stroke="var(--bl)" stroke-width="3"/>${tot.map((v,i)=>`<circle cx="${20+i*(260/Math.max(H.length-1,1))}" cy="${110-v/1000*100}" r="4" fill="var(--bl)"/><text x="${20+i*(260/Math.max(H.length-1,1))}" y="${100-v/1000*100}" font-size="11" text-anchor="middle" fill="var(--ink)">${v}</text>`).join("")}</svg></div>
+<div class="card"><h3>Última redação por competência</h3><div class="bars">${L.c.map((v,i)=>`<div><span>C${n[i]}</span><span class="t"><span class="b" style="width:${v/2}%"></span></span><span>${v}</span></div>`).join("")}</div></div></div>
+<h2>Redações corrigidas</h2>${H.slice().reverse().map(r=>`<details class="card"><summary><b>${h(r.tema)}</b> <span class="tag ok">${soma(r.c)}</span> <span class="muted">${r.data}</span></summary><p class="muted">C1 ${r.c[0]} · C2 ${r.c[1]} · C3 ${r.c[2]} · C4 ${r.c[3]} · C5 ${r.c[4]}</p><p><b>${h(r.prof)}:</b> ${h(r.msg)}</p></details>`).join("")}`},
+turmas:()=>{const c=S.role==="corretor";return `<h1>Turmas e aulas</h1>${api.turmas.map(t=>`<div class="card"><div class="row"><h3>${h(t.nome)}</h3><span class="muted">${h(t.prof)}</span></div>
+${t.aulas.length?t.aulas.map(a=>`<div class="row"><span>${h(a.t)}<br><span class="muted">${new Date(a.d).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</span></span><a class="btn sm" href="${h(a.link)}" target="_blank" rel="noopener noreferrer">Entrar na aula (Meet)</a></div>`).join("<hr style='border:0;border-top:1px solid var(--ln)'>"):`<p class="muted">Nenhuma aula marcada.</p>`}
+${c?`<form data-aula="${t.id}"><label>Nova aula</label><input name="t" placeholder="Título" required><input name="d" type="datetime-local" required style="margin-top:.4rem"><input name="l" type="url" placeholder="Link do Google Meet" required style="margin-top:.4rem"><br><br><button class="sm">Agendar aula</button></form>`:""}</div>`).join("")}
+${c?`<div class="card"><h3>Criar turma</h3><form id="ft2"><input id="nt" placeholder="Nome da turma" required><br><br><button>Criar turma</button></form><p class="muted">O aluno entra na turma por um código gerado aqui.</p></div>`:`<div class="card"><h3>Entrar em uma turma</h3><input placeholder="Código da turma"><br><br><button class="sec" data-act="toast" data-m="Rascunho: aqui validará o código no banco">Entrar</button></div>`}`},
+fila:()=>`<h1>Fila de correção</h1><p class="muted">Prazo: 7 dias. Redações paradas são reatribuídas.</p>${api.fila.map(r=>`<div class="card row"><div><b>${h(r.aluno)}</b> <span class="muted">${h(r.escola)} · ${r.linhas} linhas</span><br><span class="tag${r.dias>=5?"":" ok"}">${r.dias} dias na fila</span></div><a class="btn sm" href="#corrigir/${r.id}">Corrigir</a></div>`).join("")||`<div class="card">Fila vazia.</div>`}`,
+corrigir:id=>{const r=api.fila.find(x=>x.id==id);if(!r)return `<p>Redação não encontrada. <a href="#fila">Voltar</a></p>`;
+const o=(a,sel)=>a.map((t,i)=>`<option value="${t[0]}"${i===sel?" selected":""}>${t[1]}</option>`).join("");
+return `<a href="#fila">← Fila</a><h1>Corrigir: ${h(r.aluno)}</h1><div class="grid"><div class="card"><h3>Texto</h3><div class="folha"><p style="white-space:pre-wrap">${h(r.texto)}</p></div></div>
+<form id="fc" class="card"><label for="z">Triagem de nota zero</label><select id="z">${o([[0,"Nenhuma situação"],[1,"Texto insuficiente (até 7 linhas)"],[1,"Fuga ao tema"],[1,"Cópia dos textos motivadores"],[1,"Não atende ao tipo dissertativo-argumentativo"],[1,"Identificação ou parte desconectada"]],0)}</select>
+<h3 style="margin-top:1rem">I. Escrita formal</h3><label for="a1">Estrutura sintática</label><select id="a1">${o([[0,"Inexistente"],[2,"Deficitária"],[3,"Regular"],[4,"Boa"],[5,"Excelente"]],3)}</select><label for="b1">Desvios</label><select id="b1">${o([[2,"Muitos"],[3,"Alguns"],[4,"Poucos"],[5,"No máximo dois"]],1)}</select>
+<h3 style="margin-top:1rem">II. Tema e tipo textual</h3><label for="a2">Abordagem do tema</label><select id="a2">${o([[5,"Completa"],[1,"Tangente"]],0)}</select><label for="b2">Partes embrionárias</label><select id="b2">${o([[5,"Nenhuma"],[3,"Uma"],[2,"Duas"]],0)}</select><label for="c2">Repertório</label><select id="c2">${o([[2,"Muitos trechos copiados"],[3,"Dos motivadores, não legitimado ou não pertinente"],[4,"Legitimado e pertinente, sem uso produtivo"],[5,"Legitimado, pertinente e produtivo"]],1)}</select>
+<h3 style="margin-top:1rem">III. Projeto de texto</h3><label for="a3">Projeto</label><select id="a3">${o([[1,"Sem direção"],[2,"Muitas falhas"],[3,"Algumas falhas"],[4,"Poucas falhas"],[5,"Estratégico"]],2)}</select><label for="b3">Desenvolvimento</label><select id="b3">${o([[2,"Nenhum ou de uma ideia"],[3,"De algumas ideias"],[4,"Da maior parte"],[5,"Em todo o texto"]],1)}</select>
+<h3 style="margin-top:1rem">IV. Coesão</h3><label for="a4">Presença de coesivos</label><select id="a4">${o([[2,"Pontual"],[3,"Regular"],[4,"Constante"],[5,"Expressiva"]],1)}</select><label for="b4">Operadores entre parágrafos</label><select id="b4">${o([[0,"Nenhum"],[1,"Um"],[2,"Dois ou mais"]],1)}</select>
+<label class="ck"><input type="checkbox" id="c4">Há inadequações coesivas</label><label class="ck"><input type="checkbox" id="d4">Texto em monobloco (sem parágrafos)</label>
+<h3 style="margin-top:1rem">V. Proposta de intervenção</h3>${["Ação","Agente","Modo/meio","Efeito","Detalhamento"].map(e=>`<label class="ck"><input type="checkbox" class="el">${e}</label>`).join("")}
+<label class="ck"><input type="checkbox" id="cd">Escrita em oração condicional</label><label class="ck"><input type="checkbox" id="dh">Desrespeita direitos humanos</label>
+<div class="card" style="margin:1rem 0"><div class="muted">Nota calculada</div><div class="tot" id="tot">0</div><div class="muted" id="det"></div></div>
+<label for="g">Comentário ao aluno</label><textarea id="g" rows="4"></textarea><div class="chips" style="margin-top:.5rem">${["Detalhe o agente da proposta.","Desenvolva melhor o segundo argumento.","Varie os conectivos entre parágrafos.","Boa escolha de repertório."].map(t=>`<button type="button" class="sec sm" data-act="chip" data-t="${h(t)}">${h(t)}</button>`).join("")}</div><br><button>Devolver correção</button></form></div>`},
+postar:()=>`<h1>Nova postagem</h1><div class="card"><form id="fpo"><label for="pt">Título</label><input id="pt" required><label for="pc">Categoria</label><select id="pc"><option>Competência 1</option><option>Competência 2</option><option>Competência 3</option><option>Competência 4</option><option>Competência 5</option><option>Repertório</option><option>Atualidades</option></select><label for="pb">Texto</label><textarea id="pb" rows="5" required></textarea><p class="muted">Publique só material próprio ou de uso livre. As primeiras postagens passam por revisão.</p><button>Enviar para revisão</button></form></div>
+<h2>Minhas postagens</h2>${api.posts.map(p=>`<div class="card row"><span>${h(p.t)}</span><span class="tag${p.ok?" ok":""}">${p.ok?"Publicado":"Em revisão"}</span></div>`).join("")}`,
+admin:()=>`<h1>Convites de corretores</h1><div class="card"><form id="fi"><label for="ie">E-mail do corretor aprovado</label><input id="ie" type="email" required><br><br><button>Enviar convite</button></form><p class="muted">Só quem estiver nesta lista entra como corretor. A seleção é feita fora do site.</p></div>
+${api.convites.map((c,i)=>`<div class="card row"><span>${h(c.email)}<br><span class="muted">${c.papel}</span></span><button class="sec sm" data-act="susp" data-i="${i}">${c.ativo?"Suspender":"Reativar"}</button></div>`).join("")}`
+};
+
+/* ========= ROTEADOR ========= */
+function render(){
+  const app=$("#app");
+  if(!S.role){app.innerHTML=`<main>${V.login()}</main>`;return}
+  const [r,arg]=(location.hash.slice(1)||"").split("/");
+  const nav=NAV[S.role],cur=V[r]&&(nav.some(n=>n[0]===r)||r==="corrigir"||r==="perfil")?r:nav[0][0];
+  const body=cur==="corrigir"?V.corrigir(arg):V[cur]();
+  app.innerHTML=`<header><div class="bar"><span class="brand"><i></i>Redação para Todos</span><span><span class="tag">${S.role}</span> <button class="sec sm" data-act="sair">Sair</button></span></div>
+  <nav aria-label="Principal">${nav.map(n=>`<a href="#${n[0]}"${n[0]===cur?" aria-current=page":""}>${n[1]}</a>`).join("")}</nav></header><main>${body}</main>`;
+  bind(cur);
+}
+function calc(){
+  const g=i=>+$("#"+i).value,k=i=>$("#"+i).checked;
+  const z=g("z");let c=[];
+  const c1=g("a1")===0?0:(g("a1")===2&&g("b1")===2?1:Math.min(g("a1"),g("b1")));
+  let c2=Math.min(g("a2"),g("b2"),g("c2")),tang=g("a2")===1;
+  let c3=Math.min(g("a3"),g("b3"));if(tang)c3=Math.min(c3,1);
+  let c4=g("a4"),op=g("b4");if(c4===5&&op<2)c4=4;if(c4>=4&&op<1)c4=3;if(k("c4"))c4=Math.min(c4,4);if(k("d4"))c4=Math.min(c4,2);
+  let n=document.querySelectorAll(".el:checked").length,c5=n;if(k("cd"))c5=Math.min(c5,2);if(tang)c5=Math.min(c5,1);if(k("dh"))c5=0;
+  c=[c1,c2,c3,c4,c5];if(z)c=[0,0,0,0,0];
+  const pts=c.map(l=>PTS[l]);$("#tot").textContent=soma(pts);
+  $("#det").textContent=z?"Nota zero por situação de anulação.":pts.map((p,i)=>"C"+(i+1)+" "+p).join(" · ");
+  return pts;
+}
+function bind(cur){
+  if(cur==="enviar"){const t=$("#tx");t.oninput=()=>{const l=Math.ceil(t.value.length/75);$("#ln").textContent=l+" de 30 linhas (estimativa)"}}
+  if(cur==="corrigir"){$("#fc").oninput=calc;calc();
+    $("#fc").onsubmit=e=>{e.preventDefault();const id=+location.hash.split("/")[1];calc();api.fila=api.fila.filter(r=>r.id!==id);toast("Correção devolvida");location.hash="#fila"}}
+  if(cur==="perfil")$("#fp").onsubmit=e=>{e.preventDefault();api.usuario.nome=$("#n").value;api.usuario.escola=$("#e").value;toast("Perfil salvo");location.hash="#inicio"};
+  if(cur==="postar")$("#fpo").onsubmit=e=>{e.preventDefault();api.posts.push({t:$("#pt").value,by:"Você",cat:$("#pc").value,b:$("#pb").value,ok:false});toast("Enviado para revisão");render()};
+  if(cur==="admin")$("#fi").onsubmit=e=>{e.preventDefault();api.convites.push({email:$("#ie").value,papel:"corretor",ativo:true});toast("Convite registrado");render()};
+  if(cur==="turmas"){document.querySelectorAll("form[data-aula]").forEach(f=>f.onsubmit=e=>{e.preventDefault();const t=api.turmas.find(x=>x.id==f.dataset.aula);t.aulas.push({t:f.t.value,d:f.d.value,link:f.l.value});toast("Aula agendada");render()});
+    const f2=$("#ft2");if(f2)f2.onsubmit=e=>{e.preventDefault();api.turmas.push({id:Date.now(),nome:$("#nt").value,prof:"Você",aulas:[]});toast("Turma criada");render()}}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="login"){S.role=b.dataset.r;location.hash=S.role==="aluno"?"#perfil":"";render()}
+  if(a==="sair"){S.role=null;location.hash="";render()}
+  if(a==="toast")toast(b.dataset.m);
+  if(a==="chip"){const g=$("#g");g.value=(g.value+" "+b.dataset.t).trim()}
+  if(a==="susp"){const c=api.convites[+b.dataset.i];c.ativo=!c.ativo;render()}
+  if(a==="enviar"){const l=Math.ceil(($("#tx").value.length)/75),av=$("#av"),has=$("#tx").value.trim()||$("#ft").files.length;
+    if(!has){av.hidden=false;av.textContent="Escreva o texto ou anexe uma foto antes de enviar.";return}
+    if(l&&l<8&&$("#tx").value.trim()){av.hidden=false;av.textContent="Atenção: textos com até 7 linhas recebem nota zero. Continue escrevendo.";return}
+    toast("Redação enviada. Você será avisado quando for corrigida.");location.hash="#area"}
+});
+window.addEventListener("hashchange",render);render();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {calcular} from "../public/js/grading.js";
+const base = {z: 0, a1: 5, b1: 5, a2: 5, b2: 5, c2: 5, a3: 5, b3: 5, a4: 5, b4: 2, c4: false, d4: false, elementos: 5, cd: false, dh: false};
+const t = (n, o, esperado) => { assert.equal(calcular({...base, ...o}).total, esperado, n); console.log("ok -", n); };
+t("redação perfeita = 1000", {}, 1000);
+t("situação de nota zero zera tudo", {z: 1}, 0);
+t("tangência limita C2, C3 e C5 ao nível 1", {a2: 1}, 200 + 40 + 40 + 200 + 40);
+t("proposta condicional limita C5 ao nível 2", {cd: true}, 880);
+t("direitos humanos zera só C5", {dh: true}, 800);
+t("monobloco limita C4 ao nível 2", {d4: true}, 880);
+t("C4 nível 5 exige 2 operadores entre parágrafos", {b4: 1}, 960);
+t("C4 sem operador entre parágrafos cai a 3", {b4: 0}, 920);
+t("C1: deficitária com muitos desvios = nível 1", {a1: 2, b1: 2}, 840);
+t("C1: usa o nível inferior entre estrutura e desvios", {a1: 5, b1: 3}, 920);
+t("C5 = número de elementos válidos", {elementos: 3}, 920);
+console.log("todos os testes passaram");
